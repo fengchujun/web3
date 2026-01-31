@@ -65,10 +65,38 @@
         object-fit: contain;
     }
 
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
     .nav-menu {
         display: flex;
         list-style: none;
         gap: 40px;
+    }
+
+    .nav-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .nav-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: var(--nav-text);
+        border-radius: 2px;
+        transition: all 0.3s;
     }
 
     .nav-menu a {
@@ -316,13 +344,43 @@
     }
 
     @media (max-width: 768px) {
-        .nav-menu {
-            gap: 20px;
-            font-size: 14px;
+        .nav-container {
+            padding: 0 15px;
         }
 
-        .nav-container {
-            padding: 0 20px;
+        .nav-toggle {
+            display: flex;
+        }
+
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--nav-bg);
+            flex-direction: column;
+            gap: 0;
+            padding: 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 12px 20px;
+            font-size: 15px;
+        }
+
+        .nav-menu a::after {
+            display: none;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(212, 175, 118, 0.1);
         }
 
         .footer {
